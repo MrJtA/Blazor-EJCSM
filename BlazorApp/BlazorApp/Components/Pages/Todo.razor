@@ -1,0 +1,31 @@
+@page "/todo"
+@rendermode InteractiveServer
+
+<h3>Todo (@todos.Count(tarea => !tarea.IsDone))</h3>
+
+<ul>
+    @foreach (var tarea in todos)
+    {
+        <li>
+            <input type="checkbox" @bind="tarea.IsDone" />
+            <input @bind="tarea.Title" />
+        </li>
+    }
+</ul>
+
+<input @bind="nuevaTarea" />
+<button @onclick="AddTodo">Add todo</button>
+
+@code {
+    private List<TodoItem> todos = new();
+    string nuevaTarea = "";
+
+    void AddTodo()
+    {
+        if (!string.IsNullOrWhiteSpace(nuevaTarea))
+        {
+            todos.Add(new TodoItem { Title = nuevaTarea });
+            nuevaTarea = string.Empty;
+        }
+    }
+}
